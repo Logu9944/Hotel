@@ -1,0 +1,10 @@
+{
+  "description": "Create heartfelt, photorealistic memorial videos from personal photos and voice recordings, helping families preserve a loved one’s presence and share loving messages.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
