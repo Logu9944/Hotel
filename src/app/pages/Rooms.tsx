@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, Check, Users } from 'lucide-react';
-import { addDaysStr, checkCategoryAvailability, todayStr } from '../engine';
+import { addDaysStr, assetUrl, checkCategoryAvailability, todayStr } from '../engine';
 import { useHotel } from '../store';
 import { NotFound, PageHero } from '../components/Layout';
 
@@ -42,7 +42,7 @@ export function Rooms() {
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <img
-                      src={cat.photos[0] || '/images/hill-house-room.png'}
+                      src={assetUrl(cat.photos[0] || '/images/hill-house-room.png')}
                       alt={cat.name}
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
@@ -139,7 +139,7 @@ export function RoomDetail() {
         <div className="mt-7 grid gap-10 lg:grid-cols-[1.15fr_.85fr]">
           <div className="space-y-4">
             <img
-              src={cat.photos[0] || '/images/hill-house-room.png'}
+              src={assetUrl(cat.photos[0] || '/images/hill-house-room.png')}
               alt={cat.name}
               className="aspect-[4/3] w-full rounded-3xl object-cover"
             />
@@ -148,7 +148,7 @@ export function RoomDetail() {
                 {cat.photos.slice(1).map((p, idx) => (
                   <img
                     key={idx}
-                    src={p}
+                    src={assetUrl(p)}
                     alt={`${cat.name} ${idx + 2}`}
                     className="aspect-[4/3] w-full rounded-2xl object-cover"
                   />

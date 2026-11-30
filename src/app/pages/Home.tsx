@@ -13,7 +13,7 @@ import {
   TreePine,
   Users,
 } from 'lucide-react';
-import { addDaysStr, checkCategoryAvailability, todayStr } from '../engine';
+import { addDaysStr, assetUrl, checkCategoryAvailability, todayStr } from '../engine';
 import { useHotel } from '../store';
 
 export function Home() {
@@ -62,7 +62,7 @@ export function Home() {
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[540px] overflow-hidden text-white lg:min-h-[620px]">
         <img
-          src="/images/hill-house-hero.png"
+          src={assetUrl('/images/hill-house-hero.png')}
           className="absolute inset-0 h-full w-full object-cover"
           alt="Hill House overlooking the Nilgiris in Kotagiri"
         />
@@ -238,12 +238,12 @@ export function Home() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <img
-              src="/images/hill-house-hero.png"
+              src={assetUrl('/images/hill-house-hero.png')}
               alt="Hill House estate exterior"
               className="aspect-[4/5] w-full rounded-3xl object-cover shadow-sm"
             />
             <img
-              src="/images/hill-house-room.png"
+              src={assetUrl('/images/hill-house-room.png')}
               alt="Hill House serene interior"
               className="mt-8 aspect-[4/5] w-full rounded-3xl object-cover shadow-sm"
             />
@@ -291,7 +291,7 @@ export function Home() {
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <img
-                      src={cat.photos[0] || '/images/hill-house-room.png'}
+                      src={assetUrl(cat.photos[0] || '/images/hill-house-room.png')}
                       alt={cat.name}
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
@@ -428,7 +428,7 @@ export function Home() {
                 }`}
               >
                 <img
-                  src={item.image}
+                  src={assetUrl(item.image)}
                   alt={item.title}
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                 />

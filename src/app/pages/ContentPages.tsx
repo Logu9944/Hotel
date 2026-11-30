@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Clock3, Image, MapPin, MessageCircle, Phone, Plus, Send, X } from 'lucide-react';
+import { assetUrl } from '../engine';
 import { slugify, useHotel } from '../store';
 import { ContentPage, GalleryItem } from '../types';
 import { NotFound, PageHero } from '../components/Layout';
@@ -98,7 +99,7 @@ export function ContentForm({
               onChange={(e) => upload(e.target.files?.[0])}
             />
           </label>
-          {image && <img src={image} className="h-32 w-full rounded-xl object-cover" alt="Preview" />}
+          {image && <img src={assetUrl(image)} className="h-32 w-full rounded-xl object-cover" alt="Preview" />}
         </div>
         <button className="mt-6 w-full rounded-full bg-forest py-3.5 text-sm text-white">
           {initial ? 'Save changes' : 'Create page'}
@@ -147,7 +148,7 @@ export function ContentIndex({ type }: { type: 'story' | 'experience' }) {
                 className="group overflow-hidden rounded-2xl border border-forest/10 bg-white"
               >
                 <img
-                  src={page.image}
+                  src={assetUrl(page.image)}
                   alt={page.title}
                   className="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-[1.02]"
                 />
@@ -193,7 +194,7 @@ export function ContentDetail({ type }: { type: 'story' | 'experience' }) {
   return (
     <article>
       <div className="relative h-[52vh] min-h-[400px]">
-        <img src={page.image} alt={page.title} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={assetUrl(page.image)} alt={page.title} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-forest/85 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1000px] px-6 pb-12 text-white">
           <p className="text-xs uppercase tracking-widest text-gold">{type}</p>
@@ -324,7 +325,7 @@ export function Gallery() {
               >
                 <div className="aspect-[16/10] overflow-hidden">
                   <img
-                    src={item.image}
+                    src={assetUrl(item.image)}
                     alt={item.title}
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                   />

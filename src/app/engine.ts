@@ -564,3 +564,12 @@ export function generateBookingReference(): string {
   const suffix = Math.random().toString(36).slice(2, 4).toUpperCase();
   return `HH-${year}-${rand}${suffix}`;
 }
+
+export function assetUrl(src: string): string {
+  if (!src) return src;
+  if (/^(https?:|data:|blob:)/i.test(src)) return src;
+  const base = import.meta.env.BASE_URL || '/';
+  const cleanBase = base.endsWith('/') ? base : `${base}/`;
+  const cleanSrc = src.startsWith('/') ? src.slice(1) : src;
+  return `${cleanBase}${cleanSrc}`;
+}

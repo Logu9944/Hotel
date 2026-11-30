@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import {
   addDaysStr,
+  assetUrl,
   calculatePriceBreakdown,
   checkCategoryAvailability,
   nightsBetween,
@@ -406,7 +407,7 @@ export function BookingPage() {
                     className="grid overflow-hidden rounded-3xl border border-forest/12 bg-white shadow-sm md:grid-cols-[320px_1fr]"
                   >
                     <img
-                      src={category.photos[0] || '/images/hill-house-room.png'}
+                      src={assetUrl(category.photos[0] || '/images/hill-house-room.png')}
                       alt={category.name}
                       className="h-full min-h-[220px] w-full object-cover"
                     />
