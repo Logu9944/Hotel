@@ -1,3 +1,6 @@
+import hillHouseHeroImg from '../assets/images/hill-house-hero.png';
+import hillHouseRoomImg from '../assets/images/hill-house-room.png';
+import nilgiriPlateImg from '../assets/images/nilgiri-plate.png';
 import {
   AvailabilityBlock,
   Booking,
@@ -565,8 +568,18 @@ export function generateBookingReference(): string {
   return `HH-${year}-${rand}${suffix}`;
 }
 
+const BUNDLED_IMAGES: Record<string, string> = {
+  '/images/hill-house-hero.png': hillHouseHeroImg,
+  'images/hill-house-hero.png': hillHouseHeroImg,
+  '/images/hill-house-room.png': hillHouseRoomImg,
+  'images/hill-house-room.png': hillHouseRoomImg,
+  '/images/nilgiri-plate.png': nilgiriPlateImg,
+  'images/nilgiri-plate.png': nilgiriPlateImg,
+};
+
 export function assetUrl(src: string): string {
   if (!src) return src;
+  if (BUNDLED_IMAGES[src]) return BUNDLED_IMAGES[src];
   if (/^(https?:|data:|blob:)/i.test(src)) return src;
   const base = import.meta.env.BASE_URL || '/';
   const cleanBase = base.endsWith('/') ? base : `${base}/`;
